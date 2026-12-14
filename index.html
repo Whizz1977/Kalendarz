@@ -70,9 +70,9 @@ button,input,select{font:inherit;color:inherit}
 .hidden-sec[hidden]{display:none}
 
 /* tabs */
-.tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;background:var(--surface2);padding:4px;border-radius:12px}
+.tabs{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;background:var(--surface2);padding:4px;border-radius:12px}
 .tab{border:0;background:transparent;font-size:14px;padding:10px 2px;border-radius:9px;font-weight:600;color:var(--muted);cursor:pointer;min-width:0}
-@media (max-width:480px){.tab{font-size:12.5px;padding:10px 0}}
+@media (max-width:480px){.tab{font-size:11.5px;padding:10px 0}}
 .tab[aria-selected="true"]{background:var(--surface);color:var(--fg);box-shadow:0 1px 2px rgba(0,0,0,.12)}
 
 /* generic card */
@@ -310,6 +310,38 @@ button.chip{border:0;cursor:pointer;font-family:inherit}
 #status{min-height:20px;font-size:14px;font-weight:500}
 @media (prefers-reduced-motion:no-preference){.tab,.day,.btn{transition:background-color .15s,color .15s}}
 @media (max-width:380px){.names{font-size:23px}.hero h1{font-size:26px}.clock .hm{font-size:54px}}
+
+.evrow{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.evrow:first-child{border-top:0}
+.evrow .tm{font-variant-numeric:tabular-nums;font-weight:700;min-width:54px;font-size:14px}
+.evrow .tt{flex:1;min-width:0;overflow-wrap:anywhere;font-weight:600}
+.evrow .sub{font-size:13px;color:var(--muted);font-weight:500}
+.banner.alert .evrow{border-color:rgba(255,255,255,.3)}
+.banner.alert .label{color:inherit;opacity:.85}
+.banner.alert .evrow .sub{color:inherit;opacity:.85}
+.prline{padding:3px 0;font-weight:600}
+.chk{display:flex;align-items:center;gap:10px;font-weight:600;margin:8px 0}
+.chk input{width:22px;height:22px}
+.cdgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:16px}
+.cdgrid[hidden]{display:none}
+.cdtile{background:var(--surface);background:var(--glass);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.cdtile .big{font-size:48px;font-weight:800;line-height:1.05;font-variant-numeric:tabular-nums;color:var(--accent)}
+.cdtile .cdl{font-size:14px;font-weight:600;color:var(--muted)}
+.swatches{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.swatches button{width:34px;height:34px;border-radius:50%;border:3px solid transparent;cursor:pointer;box-shadow:0 0 0 1px var(--line)}
+.swatches button[aria-pressed="true"]{border-color:var(--fg)}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}
+.thumbs .th{position:relative;aspect-ratio:1;border-radius:10px;overflow:hidden;background:var(--surface2)}
+.thumbs .th img{width:100%;height:100%;object-fit:cover;display:block}
+.thumbs .th button{position:absolute;top:4px;right:4px;width:28px;height:28px;border-radius:50%;border:0;background:rgba(0,0,0,.65);color:#fff;font-size:18px;line-height:1;cursor:pointer}
+.ov{position:fixed;left:0;right:0;top:0;bottom:0;z-index:1000;background:#000;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.ov[hidden]{display:none}
+.night .nhm{font-size:min(30vw,260px);font-weight:700;line-height:1;color:#7d8696;font-variant-numeric:tabular-nums}
+.night .nd{font-size:min(5vw,34px);color:#5c6573;margin-top:12px}
+.night .ni{font-size:min(4.5vw,28px);color:#505967;margin-top:10px;padding:0 16px}
+.shot img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity 1.5s ease}
+.shot .shm{position:absolute;right:20px;bottom:16px;font-size:34px;font-weight:700;color:rgba(255,255,255,.8);text-shadow:0 1px 6px #000;font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){.shot img{transition:none}}
 </style>
 </head>
 <body>
@@ -324,6 +356,7 @@ button.chip{border:0;cursor:pointer;font-family:inherit}
     <button class="tab" role="tab" id="tb-waste" aria-selected="false" data-tab="waste">Wywóz</button>
     <button class="tab" role="tab" id="tb-bday" aria-selected="false" data-tab="bday">Urodziny</button>
     <button class="tab" role="tab" id="tb-plan" aria-selected="false" data-tab="plan">Plan</button>
+    <button class="tab" role="tab" id="tb-fam" aria-selected="false" data-tab="fam">Rodzina</button>
   </div>
 
   <!-- DZIŚ -->
@@ -345,6 +378,9 @@ button.chip{border:0;cursor:pointer;font-family:inherit}
       <div class="note" id="namesTomorrow"></div>
     </div>
     <div class="banner" id="bdayToday" hidden></div>
+    <div class="card" id="evToday" hidden></div>
+    <div class="cdgrid" id="cdToday" hidden></div>
+    <div class="card" id="planRem" hidden></div>
     <div class="card" id="planToday" hidden></div>
     <div class="card" id="astroToday"></div>
     <div class="banner" id="banner"></div>
@@ -483,12 +519,94 @@ button.chip{border:0;cursor:pointer;font-family:inherit}
         </details>
       </div>
       <div class="card" style="margin-top:16px">
+        <div class="label">Sprawdziany i zadania</div>
+        <div id="testList"></div>
+        <div class="grid2" style="margin-top:10px">
+          <div class="field"><label for="tKind">Rodzaj</label><select id="tKind"><option value="s">Sprawdzian</option><option value="k">Kartkówka</option><option value="z">Zadanie domowe</option></select></div>
+          <div class="field"><label for="tDate">Termin</label><input id="tDate" type="date"></div>
+          <div class="field"><label for="tSub">Przedmiot</label><input id="tSub" type="text" maxlength="40" autocomplete="off" placeholder="np. matematyka"></div>
+          <div class="btnrow" style="align-items:end"><button class="btn" id="tAdd" type="button">Dodaj</button></div>
+        </div>
+      </div>
+      <div class="card" style="margin-top:16px">
+        <div class="label">Rzeczy do zabrania</div>
+        <div id="gearList"></div>
+        <div class="grid2" style="margin-top:10px">
+          <div class="field"><label for="gSub">Przedmiot</label><input id="gSub" type="text" maxlength="40" autocomplete="off" placeholder="np. WF"></div>
+          <div class="field"><label for="gItem">Co zabrać</label><input id="gItem" type="text" maxlength="60" autocomplete="off" placeholder="np. strój sportowy"></div>
+        </div>
+        <div class="btnrow"><button class="btn" id="gearAdd" type="button">Dodaj</button></div>
+      </div>
+      <div class="card" style="margin-top:16px">
+        <div class="label">Tygodnie A i B</div>
+        <label class="chk"><input type="checkbox" id="abOn"> Plan zmienia się co tydzień (A i B)</label>
+        <div id="abBox" hidden>
+          <div class="muted" id="abNow" style="margin:8px 0"></div>
+          <div class="btnrow"><button class="btn ghost" id="abSetA" type="button">Ten tydzień to A</button><button class="btn ghost" id="abSetB" type="button">Ten tydzień to B</button></div>
+          <div class="label" style="margin-top:12px">Edytujesz plan tygodnia</div>
+          <div class="kids"><button class="kidbtn" id="abvA" type="button" aria-pressed="true">A</button><button class="kidbtn" id="abvB" type="button" aria-pressed="false">B</button></div>
+        </div>
+      </div>
+      <div class="card" style="margin-top:16px">
         <div class="label">Ustawienia dziecka</div>
         <div class="grid2" style="align-items:end">
           <div class="field"><label for="kName">Imię</label><input id="kName" class="kin" type="text" maxlength="40" autocomplete="off"></div>
           <div class="btnrow"><button class="kidbtn danger" id="kDel" type="button">Usuń dziecko</button></div>
         </div>
       </div>
+    </div>
+  </section>
+  <section class="sec hidden-sec" id="tab-fam" role="tabpanel" aria-labelledby="tb-fam" hidden>
+    <div class="card">
+      <h2 style="font-size:20px" id="eHead">Dodaj wydarzenie</h2>
+      <div class="field"><label for="eTitle">Co się dzieje</label><input id="eTitle" type="text" maxlength="80" autocomplete="off" placeholder="np. Wizyta u dentysty"></div>
+      <div class="grid2">
+        <div class="field"><label for="eDate">Data</label><input id="eDate" type="date"></div>
+        <div class="field"><label for="eTime">Godzina (opcjonalnie)</label><input id="eTime" type="time"></div>
+        <div class="field"><label for="ePerson">Kto</label><select id="ePerson"></select></div>
+        <div class="field"><label for="eRep">Powtarzanie</label><select id="eRep"><option value="">Jednorazowo</option><option value="w">Co tydzień</option><option value="m">Co miesiąc</option><option value="y">Co rok</option></select></div>
+      </div>
+      <div class="btnrow"><button class="btn" id="eSave" type="button">Dodaj</button><button class="btn ghost" id="eCancel" type="button" hidden>Anuluj</button></div>
+    </div>
+    <div class="card" style="margin-top:16px">
+      <div class="label">Nadchodzące wydarzenia</div>
+      <div id="evList"></div>
+      <details id="evPastWrap" hidden><summary style="cursor:pointer;font-weight:600;margin-top:8px">Minione</summary><div id="evPast"></div></details>
+    </div>
+    <div class="card" style="margin-top:16px">
+      <div class="label">Osoby i kolory</div>
+      <div id="pList"></div>
+      <div class="grid2" style="align-items:end;margin-top:10px">
+        <div class="field"><label for="pName">Imię</label><input id="pName" type="text" maxlength="30" autocomplete="off" placeholder="np. Tata"></div>
+        <div class="btnrow"><button class="btn" id="pAdd" type="button">Dodaj osobę</button></div>
+      </div>
+      <div class="swatches" id="pCols" role="group" aria-label="Kolor osoby"></div>
+    </div>
+    <div class="card" style="margin-top:16px">
+      <div class="label">Odliczanie</div>
+      <div id="cdList"></div>
+      <div class="grid2" style="margin-top:10px">
+        <div class="field"><label for="cName">Do czego odliczasz (np. wakacji)</label><input id="cName" type="text" maxlength="40" autocomplete="off" placeholder="wakacji"></div>
+        <div class="field"><label for="cDate">Data</label><input id="cDate" type="date"></div>
+      </div>
+      <label class="chk"><input type="checkbox" id="cYear"> Powtarzaj co roku (np. urodziny, Święta)</label>
+      <div class="btnrow"><button class="btn" id="cAdd" type="button">Dodaj odliczanie</button><button class="btn ghost" id="cQ1" type="button">Wigilia</button><button class="btn ghost" id="cQ2" type="button">Nowy Rok</button></div>
+    </div>
+    <div class="card" style="margin-top:16px">
+      <div class="label">Ekran w nocy i zdjęcia</div>
+      <div class="grid2">
+        <div class="field"><label for="nMode">Tryb nocny</label><select id="nMode"><option value="off">Wyłączony</option><option value="auto">Po zmroku (automatycznie)</option><option value="hours">W wybranych godzinach</option></select></div>
+        <div class="field"><label for="nSaver">Pokaz zdjęć po bezczynności</label><select id="nSaver"><option value="0">Wyłączony</option><option value="2">Po 2 min</option><option value="5">Po 5 min</option><option value="10">Po 10 min</option><option value="30">Po 30 min</option></select></div>
+      </div>
+      <div class="grid2" id="nHours" hidden>
+        <div class="field"><label for="nFrom">Od godziny</label><select id="nFrom"></select></div>
+        <div class="field"><label for="nTo">Do godziny</label><select id="nTo"></select></div>
+      </div>
+      <div class="muted" style="font-size:13px;margin:8px 0">W nocy ekran jest czarny z dużym zegarem. Dotknij go, żeby obudzić apkę na minutę. Na iPadzie ustaw Automatyczną blokadę na Nigdy.</div>
+      <div class="field"><label for="phAdd">Dodaj zdjęcia</label><input id="phAdd" type="file" accept="image/*" multiple></div>
+      <div class="muted" id="photoNote" style="font-size:13px;margin:8px 0"></div>
+      <div class="thumbs" id="thumbs"></div>
+      <div class="muted" style="font-size:13px;margin-top:8px">Zdjęcia zostają tylko w tej przeglądarce na tym urządzeniu. Nie trafiają do kopii zapasowej ani do chmury.</div>
     </div>
   </section>
   <section class="sec hidden-sec" id="tab-bday" role="tabpanel" aria-labelledby="tb-bday" hidden>
@@ -517,6 +635,12 @@ button.chip{border:0;cursor:pointer;font-family:inherit}
   </section>
 </div>
 
+<div id="nightOv" class="ov night" hidden role="button" tabindex="0" aria-label="Tryb nocny. Dotknij, aby obudzić">
+  <div class="nhm" id="nightHm"></div><div class="nd" id="nightDate"></div><div class="ni" id="nightInfo"></div>
+</div>
+<div id="shotOv" class="ov shot" hidden role="button" aria-label="Pokaz zdjęć. Dotknij, aby wrócić">
+  <img id="shotA" alt=""><img id="shotB" alt=""><div class="shm" id="shotHm"></div>
+</div>
 <script>
 /* Standalone shim: replaces the Claude runtime (weather from Open-Meteo, file saving via the browser). */
 (function(){
@@ -657,10 +781,10 @@ function holidays(y){
 function holidayOn(d){return holidays(d.getFullYear())[iso(d)]||""}
 
 /* ---------- state ---------- */
-var S={city:"",wloc:null,geo:null,astro:null,bdays:[],kids:[],bg:"auto",tod:"auto",remind:18,dates:{mixed:[],glass:[],plastic:[],bio:[],ash:[]}};
+var S={city:"",wloc:null,geo:null,astro:null,bdays:[],kids:[],people:[],events:[],cds:[],night:{mode:"off",from:22,to:6},saver:0,bg:"auto",tod:"auto",remind:18,dates:{mixed:[],glass:[],plastic:[],bio:[],ash:[]}};
 var LS_KEY="domowy-kalendarz-v1";
 var docRef=null,dl=null;
-var view={tab:"today",y:0,m:0,sel:"",kid:""};
+var view={tab:"today",y:0,m:0,sel:"",kid:"",week:""};
 var ISO_RE=/^\d{4}-\d{2}-\d{2}$/;
 var TIME_RE=/^([01]\d|2[0-3]):[0-5]\d$/;
 
@@ -675,8 +799,20 @@ function apply(o){
     var bells=(Array.isArray(k.bells)?k.bells:[]).filter(function(b){return b&&TIME_RE.test(b.s)&&TIME_RE.test(b.e)}).slice(0,14).map(function(b){return {s:b.s,e:b.e}});
     var plan={};
     for(var d=1;d<=5;d++){var a=(k.plan&&Array.isArray(k.plan[d]))?k.plan[d]:[];plan[d]=bells.map(function(_,i){return typeof a[i]==="string"?a[i].slice(0,40):""})}
-    return {id:k.id,n:k.n.trim().slice(0,40),bells:bells,plan:plan};
+    var planB={};
+    for(var d2=1;d2<=5;d2++){var a2=(k.planB&&Array.isArray(k.planB[d2]))?k.planB[d2]:[];planB[d2]=bells.map(function(_,i){return typeof a2[i]==="string"?a2[i].slice(0,40):""})}
+    var tests=(Array.isArray(k.tests)?k.tests:[]).filter(function(x){return x&&typeof x.id==="string"&&/^[0-9a-z]{4,24}$/.test(x.id)&&typeof x.d==="string"&&ISO_RE.test(x.d)&&(x.k==="s"||x.k==="z"||x.k==="k")}).slice(0,100).map(function(x){return {id:x.id,d:x.d,k:x.k,sub:typeof x.sub==="string"?x.sub.slice(0,40):""}});
+    var gear=(Array.isArray(k.gear)?k.gear:[]).filter(function(x){return x&&typeof x.id==="string"&&/^[0-9a-z]{4,24}$/.test(x.id)&&typeof x.sub==="string"&&x.sub.trim()&&typeof x.item==="string"&&x.item.trim()}).slice(0,40).map(function(x){return {id:x.id,sub:x.sub.trim().slice(0,40),item:x.item.trim().slice(0,60)}});
+    return {id:k.id,n:k.n.trim().slice(0,40),bells:bells,plan:plan,planB:planB,tests:tests,gear:gear,ab:k.ab===true,abRef:(typeof k.abRef==="string"&&ISO_RE.test(k.abRef))?k.abRef:""};
   });
+  if(Array.isArray(o.people))S.people=o.people.filter(function(p){return p&&typeof p.n==="string"&&p.n.trim()&&typeof p.id==="string"&&/^[0-9a-z]{4,24}$/.test(p.id)&&typeof p.c==="string"&&/^#[0-9a-fA-F]{6}$/.test(p.c)}).slice(0,12).map(function(p){return {id:p.id,n:p.n.trim().slice(0,30),c:p.c}});
+  if(Array.isArray(o.events))S.events=o.events.filter(function(e){return e&&typeof e.id==="string"&&/^[0-9a-z]{4,24}$/.test(e.id)&&typeof e.t==="string"&&e.t.trim()&&typeof e.d==="string"&&ISO_RE.test(e.d)}).slice(0,500).map(function(e){return {id:e.id,t:e.t.trim().slice(0,80),d:e.d,tm:(typeof e.tm==="string"&&TIME_RE.test(e.tm))?e.tm:"",p:(typeof e.p==="string"&&/^[0-9a-z]{4,24}$/.test(e.p))?e.p:"",r:(e.r==="w"||e.r==="m"||e.r==="y")?e.r:"",note:""}});
+  if(Array.isArray(o.cds))S.cds=o.cds.filter(function(c){return c&&typeof c.id==="string"&&/^[0-9a-z]{4,24}$/.test(c.id)&&typeof c.n==="string"&&c.n.trim()&&typeof c.d==="string"&&ISO_RE.test(c.d)}).slice(0,30).map(function(c){return {id:c.id,n:c.n.trim().slice(0,40),d:c.d,y:c.y===true}});
+  if(o.night&&typeof o.night==="object"){
+    var nm=o.night.mode;
+    S.night={mode:(nm==="auto"||nm==="hours")?nm:"off",from:(Number.isInteger(o.night.from)&&o.night.from>=0&&o.night.from<=23)?o.night.from:22,to:(Number.isInteger(o.night.to)&&o.night.to>=0&&o.night.to<=23)?o.night.to:6};
+  }
+  if([0,2,5,10,30].indexOf(o.saver)>=0)S.saver=o.saver;
   if(typeof o.tod==="string"&&/^[a-z]{3,8}$/.test(o.tod))S.tod=o.tod;
   if(typeof o.bg==="string"&&(o.bg==="auto"||/^[a-z]{3,12}$/.test(o.bg)))S.bg=o.bg;
   if(o.wloc&&typeof o.wloc==="object"&&typeof o.wloc.key==="string"&&/^[0-9A-Za-z_.,-]{1,40}$/.test(o.wloc.key)&&typeof o.wloc.name==="string")S.wloc={key:o.wloc.key,name:o.wloc.name.slice(0,80)};
@@ -688,7 +824,7 @@ function apply(o){
     });
   }
 }
-function payload(){return {city:S.city,wloc:S.wloc,bg:S.bg,tod:S.tod,geo:S.geo,astro:S.astro,bdays:S.bdays,kids:S.kids,remind:S.remind,dates:S.dates}}
+function payload(){return {city:S.city,wloc:S.wloc,bg:S.bg,tod:S.tod,geo:S.geo,astro:S.astro,bdays:S.bdays,kids:S.kids,people:S.people,events:S.events,cds:S.cds,night:S.night,saver:S.saver,remind:S.remind,dates:S.dates}}
 function loadLocal(){try{var r=localStorage.getItem(LS_KEY);if(r)apply(JSON.parse(r))}catch(e){}}
 var busy=false,dirty=false;
 function save(){
@@ -1079,6 +1215,11 @@ function renderCal(){
     tp.forEach(function(x){var s=document.createElement("span");s.className="dot t-"+x.id;dots.appendChild(s)});
     var bo=bdOn(date);
     if(bo.length){var bs=document.createElement("span");bs.className="dot bd";dots.appendChild(bs);b.setAttribute("aria-label",b.getAttribute("aria-label")+", urodziny: "+bo.map(function(z){return z.n}).join(", "))}
+    var evs=eventsOn(date);
+    if(evs.length){
+      evs.slice(0,2).forEach(function(e){var s2=document.createElement("span");s2.className="dot";s2.style.background=evColor(e);dots.appendChild(s2)});
+      b.setAttribute("aria-label",b.getAttribute("aria-label")+", wydarzenia: "+evs.map(function(e){return e.t}).join(", "));
+    }
     b.appendChild(dots);box.appendChild(b);
   }
   renderDetail();
@@ -1097,6 +1238,11 @@ function renderDetail(){
     var lb=document.createElement("div");lb.className="label";lb.textContent="Urodziny";c.appendChild(lb);
     var nb=document.createElement("div");nb.style.fontWeight="600";nb.style.fontSize="17px";nb.style.color="var(--bday)";
     nb.textContent=bo.map(function(z){var a=bdAgeText(z,d.getFullYear());return z.n+(a?" ("+(d.getFullYear()-z.y)+")":"")}).join(", ");c.appendChild(nb);
+  }
+  var evd=eventsOn(d);
+  if(evd.length){
+    c.appendChild(wel("div","label","Wydarzenia"));
+    evd.forEach(function(e){c.appendChild(evLine(e,false))});
   }
   var l2=document.createElement("div");l2.className="label";l2.textContent="Wywóz tego dnia";c.appendChild(l2);
   var row=document.createElement("div");row.className="chips";
@@ -1644,6 +1790,7 @@ function ttKid(){
 function ttMin(t){return parseInt(t.slice(0,2),10)*60+parseInt(t.slice(3),10)}
 function ttFmt(m){m=((m%1440)+1440)%1440;return pad(Math.floor(m/60))+":"+pad(m%60)}
 function ttShort(t){return t.replace(/^0/,"")}
+function ttPlan(kid){if(!kid.ab)return kid.plan;var w=view.week||(weekIsB(kid,today())?"B":"A");return w==="B"?kid.planB:kid.plan}
 function ttSaveSoon(){clearTimeout(ttTimer);ttTimer=setTimeout(save,500)}
 function renderPlan(){
   var kid=ttKid(),chips=$("kidChips");
@@ -1658,7 +1805,7 @@ function renderPlan(){
   if(!kid)return;
   var nm=$("kName");if(document.activeElement!==nm)nm.value=kid.n;
   var del=$("kDel");del.textContent=kidDelArm?"Na pewno usunąć?":"Usuń dziecko";del.classList.toggle("confirm",!!kidDelArm);
-  renderBells(kid);renderGrid(kid);
+  renderBells(kid);renderGrid(kid);renderPlanExtra(kid);
 }
 function renderBells(kid){
   var box=$("bellList");box.textContent="";
@@ -1673,7 +1820,7 @@ function renderBells(kid){
     });
     var x=wel("button","mini","Usuń");x.type="button";x.setAttribute("aria-label","Usuń lekcję "+(i+1));
     x.addEventListener("click",function(){
-      kid.bells.splice(i,1);for(var d=1;d<=5;d++)kid.plan[d].splice(i,1);
+      kid.bells.splice(i,1);for(var d=1;d<=5;d++){kid.plan[d].splice(i,1);kid.planB[d].splice(i,1)}
       renderBells(kid);renderGrid(kid);save();
     });
     row.appendChild(x);box.appendChild(row);
@@ -1681,7 +1828,7 @@ function renderBells(kid){
 }
 function renderGrid(kid){
   var t=$("ttGrid");t.textContent="";
-  var dow=new Date().getDay(),now=new Date().getHours()*60+new Date().getMinutes();
+  var dow=new Date().getDay(),now=new Date().getHours()*60+new Date().getMinutes(),pl=ttPlan(kid);
   var thead=document.createElement("thead"),tr=document.createElement("tr");
   tr.appendChild(wel("th","rh","Lekcja"));
   TT_DAYS.forEach(function(d,i){var th=wel("th",(i+1)===dow?"today":"",d);tr.appendChild(th)});
@@ -1697,10 +1844,10 @@ function renderGrid(kid){
     for(var d=1;d<=5;d++){
       (function(d){
         var td=document.createElement("td");if(d===dow)td.className="today";
-        var inp=document.createElement("input");inp.type="text";inp.maxLength=40;inp.value=kid.plan[d][i]||"";
+        var inp=document.createElement("input");inp.type="text";inp.maxLength=40;inp.value=pl[d][i]||"";
         inp.setAttribute("aria-label",TT_FULL[d-1]+", lekcja "+(i+1));inp.autocomplete="off";
-        inp.addEventListener("input",function(){kid.plan[d][i]=inp.value;ttSaveSoon()});
-        inp.addEventListener("change",function(){kid.plan[d][i]=inp.value;clearTimeout(ttTimer);save()});
+        inp.addEventListener("input",function(){pl[d][i]=inp.value;ttSaveSoon()});
+        inp.addEventListener("change",function(){pl[d][i]=inp.value;clearTimeout(ttTimer);save()});
         td.appendChild(inp);r.appendChild(td);
       })(d);
     }
@@ -1712,7 +1859,7 @@ function ttAddKid(){
   var inp=$("kNew"),n=inp.value.trim();
   if(!n){inp.focus();return}
   if(S.kids.length>=10)return;
-  var bells=ttDefBells(),k={id:ttRid(),n:n.slice(0,40),bells:bells,plan:ttEmptyPlan(bells.length)};
+  var bells=ttDefBells(),k={id:ttRid(),n:n.slice(0,40),bells:bells,plan:ttEmptyPlan(bells.length),planB:ttEmptyPlan(bells.length),tests:[],gear:[],ab:false,abRef:""};
   S.kids.push(k);view.kid=k.id;inp.value="";kidDelArm=0;
   renderPlan();renderPlanToday();save();
 }
@@ -1723,7 +1870,7 @@ function ttGenerate(){
   var bells=[],m=ttMin(st);
   for(var i=0;i<cnt;i++){if(m+len>=1440)break;bells.push({s:ttFmt(m),e:ttFmt(m+len)});m+=len+br}
   kid.bells=bells;
-  for(var d=1;d<=5;d++){var a=kid.plan[d]||[];kid.plan[d]=bells.map(function(_,i){return a[i]||""})}
+  for(var d=1;d<=5;d++){var a=kid.plan[d]||[],a3=kid.planB[d]||[];kid.plan[d]=bells.map(function(_,i){return a[i]||""});kid.planB[d]=bells.map(function(_,i){return a3[i]||""})}
   renderBells(kid);renderGrid(kid);renderPlanToday();save();
 }
 function ttAddBell(){
@@ -1731,36 +1878,31 @@ function ttAddBell(){
   var last=kid.bells[kid.bells.length-1],s=last?ttMin(last.e)+10:480;
   if(s+45>=1440)return;
   kid.bells.push({s:ttFmt(s),e:ttFmt(s+45)});
-  for(var d=1;d<=5;d++)kid.plan[d].push("");
+  for(var d=1;d<=5;d++){kid.plan[d].push("");kid.planB[d].push("")}
   renderBells(kid);renderGrid(kid);save();
 }
 function renderPlanToday(){
   var box=$("planToday");if(!box)return;
   box.textContent="";
-  var kids=S.kids.filter(function(k){return k.bells.length&&[1,2,3,4,5].some(function(d){return k.plan[d].some(function(x){return x.trim()})})});
+  var kids=S.kids.filter(function(k){return k.bells.length&&[1,2,3,4,5].some(function(d){return k.plan[d].some(function(x){return x.trim()})||(k.ab&&k.planB[d].some(function(x){return x.trim()}))})});
   if(!kids.length){box.hidden=true;return}
   box.appendChild(wel("div","label","Plan lekcji"));
-  var n=new Date(),nowM=n.getHours()*60+n.getMinutes(),dow=n.getDay();
+  var n=new Date(),nowM=n.getHours()*60+n.getMinutes(),t0=today();
   kids.forEach(function(k){
-    var lessons=function(d){var out=[];k.bells.forEach(function(b,i){var sub=(k.plan[d][i]||"").trim();if(sub)out.push({i:i,b:b,sub:sub})});return out};
-    var d=dow,label="Dziś",list=[];
-    if(d>=1&&d<=5)list=lessons(d);
-    var over=!list.length||nowM>=ttMin(list[list.length-1].b.e);
-    if(d<1||d>5||over){
-      // next school day with lessons
-      var nd=d,found=false;
-      for(var step=1;step<=7;step++){
-        nd=(dow+step)%7;
-        if(nd>=1&&nd<=5){var l=lessons(nd);if(l.length){list=l;found=true;label=step===1?"Jutro":TT_FULL[nd-1];break}}
-      }
-      if(!found){return}
-      d=nd;
+    var list=[],date=null,step=0;
+    for(step=0;step<=8;step++){
+      var dd=addDays(t0,step),l=lessonsOn(k,dd);
+      if(!l.length)continue;
+      if(step===0&&nowM>=ttMin(l[l.length-1].b.e))continue;
+      list=l;date=dd;break;
     }
+    if(!date)return;
+    var d=date.getDay(),label=step===0?"Dziś":(step===1?"Jutro":TT_FULL[d-1]);
     var blk=wel("div","kidblock");
     var head=wel("div",null,"");head.style.fontWeight="700";
-    head.textContent=k.n+" · "+((label==="Dziś"||label==="Jutro")?label+" ("+TT_FULL[d-1].toLowerCase()+")":label);
+    head.textContent=k.n+" · "+((label==="Dziś"||label==="Jutro")?label+" ("+TT_FULL[d-1].toLowerCase()+")":label)+(k.ab?" · tydzień "+(weekIsB(k,date)?"B":"A"):"");
     blk.appendChild(head);
-    var isToday=label==="Dziś";
+    var isToday=step===0;
     list.forEach(function(x){
       var cur=isToday&&nowM>=ttMin(x.b.s)&&nowM<ttMin(x.b.e);
       var row=wel("div","ptrow"+(cur?" now":""));
@@ -1773,10 +1915,407 @@ function renderPlanToday(){
   });
   box.hidden=!box.querySelector(".kidblock");
 }
+/* ---------- rodzina: osoby, wydarzenia, odliczanie ---------- */
+var IDRE=/^[0-9a-z]{4,24}$/,COLRE=/^#[0-9a-fA-F]{6}$/;
+var P_COLORS=["#2457c5","#c0407a","#2b8a57","#e2a900","#8b5d3b","#7a4bc2","#d9541e","#0e8c9c"],ALL_COLOR="#5d6675";
+var REP_NAMES={w:"co tydzień",m:"co miesiąc",y:"co rok"};
+var evEdit="",evDelArm="",pDelArm="",cdDelArm="",pickCol=P_COLORS[0],famT=0;
+function famSaveSoon(){clearTimeout(famT);famT=setTimeout(save,400)}
+function person(id){for(var i=0;i<S.people.length;i++)if(S.people[i].id===id)return S.people[i];return null}
+function evColor(e){var p=person(e.p);return p?p.c:ALL_COLOR}
+function evOn(e,date){
+  var s=parse(e.d);if(date<s)return false;
+  if(!e.r)return iso(date)===e.d;
+  if(e.r==="w")return Math.round((date-s)/864e5)%7===0;
+  if(e.r==="m"){var dim=new Date(date.getFullYear(),date.getMonth()+1,0).getDate();return date.getDate()===Math.min(s.getDate(),dim)}
+  var dd=s.getDate(),y=date.getFullYear();
+  if(s.getMonth()===1&&dd===29&&new Date(y,1,29).getMonth()!==1)dd=28;
+  return date.getMonth()===s.getMonth()&&date.getDate()===dd;
+}
+function eventsOn(date){
+  return S.events.filter(function(e){return evOn(e,date)}).sort(function(a,b){return (a.tm||"99").localeCompare(b.tm||"99")});
+}
+function evNext(e,from){
+  var s=parse(e.d);
+  if(!e.r)return s>=from?s:null;
+  if(s>=from)return s;
+  if(e.r==="w"){var df=Math.round((from-s)/864e5);return addDays(from,(7-df%7)%7)}
+  for(var i=0;i<=400;i++){var d=addDays(from,i);if(evOn(e,d))return d}
+  return null;
+}
+function evLine(e,withDate,d){
+  var row=wel("div","evrow");
+  var dot=wel("span","dot");dot.style.background=evColor(e);dot.style.width="12px";dot.style.height="12px";row.appendChild(dot);
+  row.appendChild(wel("div","tm",withDate?(d.getDate()+" "+MONTHS[d.getMonth()].slice(0,3)+"."):(e.tm?ttShort(e.tm):"cały dzień")));
+  var tt=wel("div","tt");tt.appendChild(wel("div",null,e.t));
+  var p=person(e.p),sub=[];
+  if(withDate&&e.tm)sub.push(ttShort(e.tm));
+  sub.push(p?p.n:"Wszyscy");if(e.r)sub.push(REP_NAMES[e.r]);
+  tt.appendChild(wel("div","sub",sub.join(" · ")));
+  row.appendChild(tt);return row;
+}
+function renderEvToday(){
+  var box=$("evToday");if(!box)return;box.textContent="";
+  var t=today(),tm=addDays(t,1),a=eventsOn(t),b=eventsOn(tm),n=new Date();
+  box.className="card";
+  if(!a.length&&!b.length){
+    var up=[];for(var i=2;i<=14;i++){var d=addDays(t,i);eventsOn(d).forEach(function(e){up.push({e:e,d:d})})}
+    if(!up.length){box.hidden=true;return}
+    box.appendChild(wel("div","label","Najbliższe wydarzenia"));
+    up.slice(0,3).forEach(function(x){box.appendChild(evLine(x.e,true,x.d))});
+    box.hidden=false;return;
+  }
+  if(b.length&&n.getHours()>=S.remind)box.className="banner alert";
+  if(a.length){box.appendChild(wel("div","label","Dziś"));a.forEach(function(e){box.appendChild(evLine(e,false))})}
+  if(b.length){box.appendChild(wel("div","label","Jutro"));b.forEach(function(e){box.appendChild(evLine(e,false))})}
+  box.hidden=false;
+}
+/* odliczanie */
+function cdTarget(c){
+  var t=today(),d=parse(c.d);
+  if(!c.y)return d>=t?d:null;
+  var y=t.getFullYear(),dd=d.getDate();
+  for(var i=0;i<2;i++){
+    var m=d.getMonth(),x=new Date(y+i,m,dd);
+    if(m===1&&dd===29&&x.getMonth()!==1)x=new Date(y+i,1,28);
+    if(x>=t)return x;
+  }
+  return null;
+}
+function cdDays(c){var tg=cdTarget(c);return tg?Math.round((tg-today())/864e5):-1}
+function cdSorted(){return S.cds.map(function(c){return {c:c,n:cdDays(c)}}).filter(function(x){return x.n>=0}).sort(function(a,b){return a.n-b.n})}
+function dniW(n){return n===1?"dzień":"dni"}
+function cdTile(x){
+  var t=wel("div","cdtile");
+  t.appendChild(wel("div","cdl",x.n===0?"Dziś":"Do "+x.c.n));
+  t.appendChild(wel("div","big",x.n===0?"!":String(x.n)));
+  t.appendChild(wel("div","cdl",x.n===0?x.c.n:dniW(x.n)));
+  return t;
+}
+function renderCdToday(){
+  var box=$("cdToday");if(!box)return;box.textContent="";
+  var l=cdSorted().slice(0,4);
+  if(!l.length){box.hidden=true;return}
+  l.forEach(function(x){box.appendChild(cdTile(x))});box.hidden=false;
+}
+function renderCds(){
+  var box=$("cdList");box.textContent="";
+  if(!S.cds.length)box.appendChild(wel("div","muted","Dodaj pierwszą datę, np. początek wakacji."));
+  S.cds.slice().sort(function(a,b){return a.d<b.d?-1:1}).forEach(function(c){
+    var n=cdDays(c),row=wel("div","evrow");
+    var tt=wel("div","tt");tt.appendChild(wel("div",null,"Do "+c.n));
+    var d=parse(c.d);
+    tt.appendChild(wel("div","sub",d.getDate()+" "+MONTHS[d.getMonth()]+(c.y?" · co rok":" "+d.getFullYear())+" · "+(n<0?"minęło":n===0?"dziś":"za "+n+" "+dniW(n))));
+    row.appendChild(tt);
+    var x=wel("button","mini",cdDelArm===c.id?"Na pewno?":"Usuń");x.type="button";
+    x.addEventListener("click",function(){
+      if(cdDelArm!==c.id){cdDelArm=c.id;renderCds();return}
+      cdDelArm="";S.cds=S.cds.filter(function(z){return z.id!==c.id});renderCds();renderCdToday();save();
+    });
+    row.appendChild(x);box.appendChild(row);
+  });
+}
+function cdAdd(){
+  var n=$("cName").value.trim(),d=$("cDate").value;
+  if(!n){$("cName").focus();return}
+  if(!ISO_RE.test(d)){$("cDate").focus();return}
+  if(S.cds.length>=30)return;
+  S.cds.push({id:ttRid(),n:n.slice(0,40),d:d,y:$("cYear").checked});
+  $("cName").value="";renderCds();renderCdToday();save();
+}
+/* osoby */
+function renderPeople(){
+  var box=$("pList");box.textContent="";
+  if(!S.people.length)box.appendChild(wel("div","muted","Dodaj osoby, żeby wydarzenia miały swoje kolory. Wydarzenie bez osoby jest dla wszystkich."));
+  S.people.forEach(function(p){
+    var row=wel("div","evrow");
+    var dot=wel("span","dot");dot.style.background=p.c;dot.style.width="14px";dot.style.height="14px";row.appendChild(dot);
+    row.appendChild(wel("div","tt",p.n));
+    var x=wel("button","mini",pDelArm===p.id?"Na pewno?":"Usuń");x.type="button";
+    x.addEventListener("click",function(){
+      if(pDelArm!==p.id){pDelArm=p.id;renderPeople();return}
+      pDelArm="";S.people=S.people.filter(function(z){return z.id!==p.id});
+      S.events.forEach(function(e){if(e.p===p.id)e.p=""});
+      renderFam();renderEvToday();save();
+    });
+    row.appendChild(x);box.appendChild(row);
+  });
+  var sw=$("pCols");sw.textContent="";
+  P_COLORS.forEach(function(c){
+    var b=document.createElement("button");b.type="button";b.style.background=c;b.setAttribute("aria-label","Kolor "+c);
+    b.setAttribute("aria-pressed",c===pickCol?"true":"false");
+    b.addEventListener("click",function(){pickCol=c;renderPeople()});sw.appendChild(b);
+  });
+  var sel=$("ePerson"),cur=sel.value;sel.textContent="";
+  var o0=document.createElement("option");o0.value="";o0.textContent="Wszyscy";sel.appendChild(o0);
+  S.people.forEach(function(p){var o=document.createElement("option");o.value=p.id;o.textContent=p.n;sel.appendChild(o)});
+  sel.value=person(cur)?cur:"";
+}
+function pAdd(){
+  var n=$("pName").value.trim();if(!n){$("pName").focus();return}
+  if(S.people.length>=12)return;
+  S.people.push({id:ttRid(),n:n.slice(0,30),c:pickCol});
+  $("pName").value="";var i=P_COLORS.indexOf(pickCol);pickCol=P_COLORS[(i+1)%P_COLORS.length];
+  renderFam();save();
+}
+/* wydarzenia */
+function evReset(){
+  evEdit="";$("eTitle").value="";$("eDate").value=iso(today());$("eTime").value="";$("ePerson").value="";$("eRep").value="";
+  $("eHead").textContent="Dodaj wydarzenie";$("eSave").textContent="Dodaj";$("eCancel").hidden=true;
+}
+function evSave(){
+  var t=$("eTitle").value.trim(),d=$("eDate").value,tm=$("eTime").value;
+  if(!t){$("eTitle").focus();return}
+  if(!ISO_RE.test(d)){$("eDate").focus();return}
+  var o={t:t.slice(0,80),d:d,tm:TIME_RE.test(tm)?tm:"",p:person($("ePerson").value)?$("ePerson").value:"",r:$("eRep").value,note:""};
+  if(["w","m","y"].indexOf(o.r)<0)o.r="";
+  if(evEdit){S.events.forEach(function(e){if(e.id===evEdit){e.t=o.t;e.d=o.d;e.tm=o.tm;e.p=o.p;e.r=o.r}})}
+  else{if(S.events.length>=500)return;o.id=ttRid();S.events.push(o)}
+  evReset();renderEvList();renderEvToday();renderCal();save();
+  var dd=parse(d);say("Zapisano wydarzenie na "+dd.getDate()+" "+MONTHS[dd.getMonth()]+".");
+}
+function evRowFull(e,d,past){
+  var row=evLine(e,true,d);
+  var b1=wel("button","mini","Edytuj");b1.type="button";
+  b1.addEventListener("click",function(){
+    evEdit=e.id;$("eTitle").value=e.t;$("eDate").value=e.d;$("eTime").value=e.tm;$("ePerson").value=person(e.p)?e.p:"";$("eRep").value=e.r;
+    $("eHead").textContent="Edytuj wydarzenie";$("eSave").textContent="Zapisz zmiany";$("eCancel").hidden=false;
+    $("eTitle").scrollIntoView({block:"center"});
+  });
+  var b2=wel("button","mini",evDelArm===e.id?"Na pewno?":"Usuń");b2.type="button";
+  b2.addEventListener("click",function(){
+    if(evDelArm!==e.id){evDelArm=e.id;renderEvList();return}
+    evDelArm="";S.events=S.events.filter(function(z){return z.id!==e.id});
+    if(evEdit===e.id)evReset();renderEvList();renderEvToday();renderCal();save();
+  });
+  row.appendChild(b1);row.appendChild(b2);return row;
+}
+function renderEvList(){
+  var t=today(),box=$("evList"),pb=$("evPast");box.textContent="";pb.textContent="";
+  var up=[],past=[];
+  S.events.forEach(function(e){var n=evNext(e,t);if(n)up.push({e:e,d:n});else past.push(e)});
+  up.sort(function(a,b){return a.d-b.d||(a.e.tm||"").localeCompare(b.e.tm||"")});
+  if(!up.length)box.appendChild(wel("div","muted","Brak zaplanowanych wydarzeń."));
+  up.slice(0,60).forEach(function(x){box.appendChild(evRowFull(x.e,x.d))});
+  past.sort(function(a,b){return a.d<b.d?1:-1});
+  $("evPastWrap").hidden=!past.length;
+  past.slice(0,60).forEach(function(e){pb.appendChild(evRowFull(e,parse(e.d)))});
+}
+function renderFam(){renderPeople();renderEvList();renderCds();renderNightCfg();renderPhotos()}
+
+/* ---------- przypomnienia z planu lekcji ---------- */
+var TEST_NAMES={s:"sprawdzian",z:"zadanie domowe",k:"kartkówka"};
+function weekIsB(k,date){
+  if(!k.ab||!ISO_RE.test(k.abRef||""))return false;
+  var mon=addDays(date,-((date.getDay()+6)%7)),ref=parse(k.abRef);
+  var w=Math.round((mon-ref)/(7*864e5));return ((w%2)+2)%2===1;
+}
+function ttPlanFor(k,date){return weekIsB(k,date)?k.planB:k.plan}
+function lessonsOn(k,date){
+  var dw=date.getDay();if(dw<1||dw>5)return [];
+  var pl=ttPlanFor(k,date),out=[];
+  k.bells.forEach(function(b,i){var s=((pl[dw]||[])[i]||"").trim();if(s)out.push({i:i,b:b,sub:s})});
+  return out;
+}
+function renderPlanRem(){
+  var box=$("planRem");if(!box)return;box.textContent="";
+  var t=today(),n=new Date(),h=n.getHours(),lines=[],urgent=false;
+  S.kids.forEach(function(k){
+    (k.tests||[]).forEach(function(x){
+      var d=parse(x.d),df=Math.round((d-t)/864e5);
+      if(df<0||df>3)return;
+      if(df===0&&h>=15)return;
+      if(df<=1)urgent=true;
+      lines.push({o:df,t:daysWord(df).replace(/^./,function(c){return c.toUpperCase()})+": "+TEST_NAMES[x.k]+(x.sub?" z "+x.sub:"")+" ("+k.n+")"});
+    });
+    var date=h<12?t:(h>=15?addDays(t,1):null);
+    if(date&&(k.gear||[]).length){
+      var ls=lessonsOn(k,date),when=h<12?"Dziś":"Jutro";
+      (k.gear||[]).forEach(function(g){
+        var hit=ls.some(function(l){return l.sub.toLowerCase().indexOf(g.sub.toLowerCase())>=0});
+        if(hit){lines.push({o:h<12?0:1,t:when+" "+g.sub+": "+g.item+" ("+k.n+")"});urgent=true}
+      });
+    }
+  });
+  if(!lines.length){box.hidden=true;return}
+  lines.sort(function(a,b){return a.o-b.o});
+  box.className=urgent?"banner alert":"card";
+  box.appendChild(wel("div","label","Szkoła"));
+  lines.forEach(function(l){box.appendChild(wel("div","prline",l.t))});
+  box.hidden=false;
+}
+function renderPlanExtra(kid){
+  var ab=$("abOn");ab.checked=!!kid.ab;
+  $("abBox").hidden=!kid.ab;
+  if(kid.ab){
+    var cur=weekIsB(kid,today())?"B":"A",vw=view.week||cur;
+    $("abNow").textContent="Ten tydzień to tydzień "+cur+".";
+    ["A","B"].forEach(function(w){$("abv"+w).setAttribute("aria-pressed",vw===w?"true":"false")});
+  }
+  var tl=$("testList");tl.textContent="";
+  var t=today(),tests=(kid.tests||[]).slice().sort(function(a,b){return a.d<b.d?-1:1});
+  var shown=0;
+  tests.forEach(function(x){
+    var d=parse(x.d);if(d<t)return;shown++;
+    var row=wel("div","evrow"),tt=wel("div","tt");
+    tt.appendChild(wel("div",null,TEST_NAMES[x.k]+(x.sub?" z "+x.sub:"")));
+    tt.appendChild(wel("div","sub",longDate(d)+" · "+daysWord(Math.round((d-t)/864e5))));
+    row.appendChild(tt);
+    var b=wel("button","mini","Usuń");b.type="button";
+    b.addEventListener("click",function(){kid.tests=kid.tests.filter(function(z){return z.id!==x.id});renderPlanExtra(kid);renderPlanRem();save()});
+    row.appendChild(b);tl.appendChild(row);
+  });
+  if(!shown)tl.appendChild(wel("div","muted","Brak nadchodzących sprawdzianów i zadań."));
+  var gl=$("gearList");gl.textContent="";
+  (kid.gear||[]).forEach(function(g){
+    var row=wel("div","evrow"),tt=wel("div","tt");
+    tt.appendChild(wel("div",null,g.sub+": "+g.item));row.appendChild(tt);
+    var b=wel("button","mini","Usuń");b.type="button";
+    b.addEventListener("click",function(){kid.gear=kid.gear.filter(function(z){return z.id!==g.id});renderPlanExtra(kid);renderPlanRem();save()});
+    row.appendChild(b);gl.appendChild(row);
+  });
+  if(!(kid.gear||[]).length)gl.appendChild(wel("div","muted","Np. przedmiot: WF, rzecz: strój sportowy. Przypomnienie pojawi się dzień wcześniej po 15:00 i rano w dniu lekcji."));
+}
+function testAdd(){
+  var kid=ttKid();if(!kid)return;
+  var d=$("tDate").value,k=$("tKind").value,s=$("tSub").value.trim();
+  if(!ISO_RE.test(d)||!TEST_NAMES[k])return;
+  kid.tests=kid.tests||[];if(kid.tests.length>=100)return;
+  kid.tests.push({id:ttRid(),d:d,k:k,sub:s.slice(0,40)});
+  $("tSub").value="";renderPlanExtra(kid);renderPlanRem();save();
+}
+function gearAdd(){
+  var kid=ttKid();if(!kid)return;
+  var s=$("gSub").value.trim(),i=$("gItem").value.trim();
+  if(!s){$("gSub").focus();return}if(!i){$("gItem").focus();return}
+  kid.gear=kid.gear||[];if(kid.gear.length>=40)return;
+  kid.gear.push({id:ttRid(),sub:s.slice(0,40),item:i.slice(0,60)});
+  $("gSub").value="";$("gItem").value="";renderPlanExtra(kid);renderPlanRem();save();
+}
+
+/* ---------- tryb nocny i pokaz zdjęć ---------- */
+var photos=[],photoReady=false,photoErr="",awakeUntil=0,lastAct=Date.now(),shotTimer=0,shotIx=0,shotFront=0,nightShown=false,saverShown=false;
+function pdb(){
+  return new Promise(function(res,rej){
+    if(!window.indexedDB){rej(new Error("no idb"));return}
+    var r=indexedDB.open("dk-photos",1);
+    r.onupgradeneeded=function(){r.result.createObjectStore("p",{keyPath:"id",autoIncrement:true})};
+    r.onsuccess=function(){res(r.result)};r.onerror=function(){rej(r.error)};
+  });
+}
+function pTx(mode,fn){
+  return pdb().then(function(db){return new Promise(function(res,rej){
+    var tx=db.transaction("p",mode),st=tx.objectStore("p"),out=fn(st);
+    tx.oncomplete=function(){res(out&&out.result!==undefined?out.result:undefined)};tx.onerror=function(){rej(tx.error)};tx.onabort=function(){rej(tx.error)};
+  })});
+}
+function photosLoad(){
+  return pTx("readonly",function(st){return st.getAll()}).then(function(a){photos=a||[];photoReady=true;renderPhotos()})
+  .catch(function(){photoErr="Zdjęcia nie są dostępne w tym widoku.";photoReady=true;renderPhotos()});
+}
+function shrink(file){
+  return new Promise(function(res,rej){
+    var u=URL.createObjectURL(file),im=new Image();
+    im.onload=function(){
+      var m=1600,w=im.naturalWidth,h=im.naturalHeight,s=Math.min(1,m/Math.max(w,h));
+      var c=document.createElement("canvas");c.width=Math.max(1,Math.round(w*s));c.height=Math.max(1,Math.round(h*s));
+      c.getContext("2d").drawImage(im,0,0,c.width,c.height);
+      URL.revokeObjectURL(u);
+      try{res(c.toDataURL("image/jpeg",0.82))}catch(e){rej(e)}
+    };
+    im.onerror=function(){URL.revokeObjectURL(u);rej(new Error("img"))};
+    im.src=u;
+  });
+}
+async function photosAdd(files){
+  var list=Array.prototype.slice.call(files||[]),ok=0,fail=0;
+  for(var i=0;i<list.length;i++){
+    if(photos.length>=40){say("Limit to 40 zdjęć. Usuń część, żeby dodać nowe.");break}
+    if(!/^image\//.test(list[i].type||"")){fail++;continue}
+    try{
+      var url=await shrink(list[i]);
+      var id=await pTx("readwrite",function(st){return st.add({url:url,t:Date.now()})});
+      photos.push({id:id,url:url,t:Date.now()});ok++;renderPhotos();
+    }catch(e){fail++}
+  }
+  say(ok?("Dodano zdjęć: "+ok+(fail?", pominięto: "+fail:"")+"."):(fail?"Nie udało się dodać zdjęć. Spróbuj formatu JPG lub PNG.":""));
+}
+function photoDel(id){
+  pTx("readwrite",function(st){return st.delete(id)}).then(function(){photos=photos.filter(function(p){return p.id!==id});renderPhotos()}).catch(function(){});
+}
+function renderPhotos(){
+  var box=$("thumbs");if(!box)return;box.textContent="";
+  $("photoNote").textContent=photoErr||(photos.length?("Zdjęcia: "+photos.length+" z 40. Są tylko na tym urządzeniu."):"Brak zdjęć. Pokaz włączy się, gdy dodasz co najmniej jedno.");
+  photos.forEach(function(p){
+    var d=wel("div","th"),im=document.createElement("img");im.src=p.url;im.alt="Zdjęcie";d.appendChild(im);
+    var b=wel("button",null,"×");b.type="button";b.setAttribute("aria-label","Usuń zdjęcie");
+    b.addEventListener("click",function(){photoDel(p.id)});d.appendChild(b);box.appendChild(d);
+  });
+}
+function renderNightCfg(){
+  $("nMode").value=S.night.mode;
+  $("nHours").hidden=S.night.mode!=="hours";
+  $("nFrom").value=String(S.night.from);$("nTo").value=String(S.night.to);
+  $("nSaver").value=String(S.saver);
+}
+function nightWanted(){
+  var m=S.night.mode;if(m==="off")return false;
+  if(m==="auto")return phaseNow()==="night";
+  var h=new Date().getHours(),f=S.night.from,t=S.night.to;
+  if(f===t)return false;
+  return f<t?(h>=f&&h<t):(h>=f||h<t);
+}
+function ovFill(){
+  var n=new Date();
+  $("nightHm").textContent=pad(n.getHours())+":"+pad(n.getMinutes());
+  $("nightDate").textContent=longDate(today());
+  var info=[],c=W&&W.cur&&W.cur.currentConditions;
+  if(c&&c.temperature)info.push(c.temperature);
+  var wt=typesOn(iso(addDays(today(),1)));
+  if(wt.length)info.push("Jutro wywóz: "+wt.map(function(x){return x.name}).join(", "));
+  $("nightInfo").textContent=info.join(" · ");
+  var s=$("shotHm");if(s)s.textContent=pad(n.getHours())+":"+pad(n.getMinutes());
+}
+function shotShow(){
+  var a=$("shotA"),b=$("shotB");
+  if(!photos.length)return;
+  shotIx=(shotIx+1)%photos.length;
+  var next=shotFront?a:b,prev=shotFront?b:a;
+  next.src=photos[shotIx].url;next.style.opacity="1";prev.style.opacity="0";shotFront=shotFront?0:1;
+}
+function ovTick(){
+  var now=Date.now(),awake=now<awakeUntil;
+  var wantN=!awake&&nightWanted();
+  var wantS=!wantN&&!awake&&S.saver>0&&photos.length>0&&now-lastAct>S.saver*60000;
+  if(wantN!==nightShown){nightShown=wantN;$("nightOv").hidden=!wantN}
+  if(wantS!==saverShown){
+    saverShown=wantS;$("shotOv").hidden=!wantS;
+    clearInterval(shotTimer);
+    if(wantS){shotIx=Math.floor(Math.random()*photos.length)-1;shotShow();shotTimer=setInterval(shotShow,12000)}
+  }
+  if(nightShown||saverShown)ovFill();
+  if(nightShown||saverShown){try{if(navigator.wakeLock&&!ovTick.wl){ovTick.wl=1;navigator.wakeLock.request("screen").catch(function(){ovTick.wl=0})}}catch(e){}}
+}
+function ovWake(){awakeUntil=Date.now()+60000;lastAct=Date.now();ovTick()}
+function initNight(){
+  var mk=function(id,from,to){var s=$(id);for(var h=from;h<=to;h++){var o=document.createElement("option");o.value=String(h);o.textContent=pad(h)+":00";s.appendChild(o)}};
+  mk("nFrom",0,23);mk("nTo",0,23);
+  $("nMode").addEventListener("change",function(){S.night.mode=this.value;renderNightCfg();ovTick();save()});
+  $("nFrom").addEventListener("change",function(){S.night.from=+this.value;ovTick();save()});
+  $("nTo").addEventListener("change",function(){S.night.to=+this.value;ovTick();save()});
+  $("nSaver").addEventListener("change",function(){S.saver=+this.value;lastAct=Date.now();ovTick();save()});
+  $("phAdd").addEventListener("change",function(){photosAdd(this.files);this.value=""});
+  ["pointerdown","touchstart","keydown","mousedown"].forEach(function(ev){document.addEventListener(ev,function(){lastAct=Date.now()},true)});
+  $("nightOv").addEventListener("click",ovWake);
+  $("shotOv").addEventListener("click",function(){lastAct=Date.now();awakeUntil=Date.now()+1500;ovTick()});
+  setInterval(ovTick,1000);
+  photosLoad().then(ovTick);
+  ovTick();
+}
 function setTab(name){
   view.tab=name;
   var wr=document.querySelector(".wrap");if(wr)wr.classList.toggle("wide",name==="plan");
-  ["today","cal","waste","bday","plan"].forEach(function(n){
+  ["today","cal","waste","bday","plan","fam"].forEach(function(n){
     $("tab-"+n).hidden=n!==name;
     $("tb-"+n).setAttribute("aria-selected",n===name?"true":"false");
   });
@@ -1785,9 +2324,10 @@ function setTab(name){
   if(name==="waste")renderSummary();
   if(name==="bday")renderBdayList();
   if(name==="plan")renderPlan();
+  if(name==="fam")renderFam();
 }
 function renderAll(){
-  renderToday();renderCal();renderSummary();renderBdayToday();renderBdayList();renderPlanToday();if(view.tab==="plan")renderPlan();
+  renderToday();renderCal();renderSummary();renderBdayToday();renderBdayList();renderPlanToday();renderEvToday();renderCdToday();renderPlanRem();if(view.tab==="plan")renderPlan();if(view.tab==="fam")renderFam();
   $("city").value=S.city;$("remindH").value=String(S.remind);
   renderWeather();applyScene();
 }
@@ -1815,8 +2355,41 @@ function init(){
     renderPlan();renderPlanToday();save();
   });
   $("bellAdd").addEventListener("click",ttAddBell);
+  $("pAdd").addEventListener("click",pAdd);
+  $("pName").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();pAdd()}});
+  $("eSave").addEventListener("click",evSave);
+  $("eCancel").addEventListener("click",evReset);
+  $("eRep").value="";evReset();
+  $("cAdd").addEventListener("click",cdAdd);
+  $("cName").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();cdAdd()}});
+  $("cDate").value=iso(addDays(t,30));
+  $("cQ1").addEventListener("click",function(){var y=t.getFullYear();$("cName").value="Wigilii";$("cDate").value=y+"-12-24";$("cYear").checked=true});
+  $("cQ2").addEventListener("click",function(){var y=t.getFullYear();$("cName").value="Nowego Roku";$("cDate").value=y+"-01-01";$("cYear").checked=true});
+  $("tDate").value=iso(addDays(t,1));
+  $("tAdd").addEventListener("click",testAdd);
+  $("gearAdd").addEventListener("click",gearAdd);
+  $("abOn").addEventListener("change",function(){
+    var k=ttKid();if(!k)return;k.ab=this.checked;
+    if(k.ab){
+      if(!ISO_RE.test(k.abRef||""))k.abRef=iso(addDays(t,-((t.getDay()+6)%7)));
+      var empty=[1,2,3,4,5].every(function(d){return k.planB[d].every(function(x){return !x.trim()})});
+      if(empty)for(var d=1;d<=5;d++)k.planB[d]=k.plan[d].slice();
+    }
+    view.week="";renderPlan();renderPlanToday();renderPlanRem();save();
+  });
+  function setWeek(w){
+    var k=ttKid();if(!k)return;
+    var mon=addDays(today(),-((today().getDay()+6)%7));
+    k.abRef=iso(w==="A"?mon:addDays(mon,-7));view.week="";
+    renderPlan();renderPlanToday();renderPlanRem();save();
+  }
+  $("abSetA").addEventListener("click",function(){setWeek("A")});
+  $("abSetB").addEventListener("click",function(){setWeek("B")});
+  $("abvA").addEventListener("click",function(){view.week="A";renderPlan()});
+  $("abvB").addEventListener("click",function(){view.week="B";renderPlan()});
+  initNight();
   $("gaGo").addEventListener("click",ttGenerate);
-  setInterval(function(){renderPlanToday();if(view.tab==="plan"&&!(document.activeElement&&document.activeElement.closest&&document.activeElement.closest("#ttGrid"))){var k=ttKid();if(k)renderGrid(k)}},60000);
+  setInterval(function(){renderPlanToday();renderEvToday();renderCdToday();renderPlanRem();if(view.tab==="plan"&&!(document.activeElement&&document.activeElement.closest&&document.activeElement.closest("#ttGrid"))){var k=ttKid();if(k)renderGrid(k)}},60000);
   setInterval(applyScene,60000);
   $("gFrom").value=iso(t);
   var endY=t.getMonth()>=9?t.getFullYear()+1:t.getFullYear();
