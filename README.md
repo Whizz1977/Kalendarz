@@ -53,3 +53,23 @@ Karta pogody ma chmury z cieniowaniem i głębią (trzy plany z różną prędko
 ## Śmieciarka
 
 Pod pogodą, w karcie wywozu, jeździ śmieciarka. Podjeżdża do pojemników w kolorach odpadów, które odbierane są dziś lub jutro, opróżnia je i odjeżdża. Gdy nie ma wywozu, śpi. Wyłączysz ją razem z innymi animacjami w Ustawieniach.
+
+## Harmonogram Twojej gminy
+
+W zakładce **Wywóz** wybierz gminę (na razie Działoszyn, dla innych użyj kreatora poniżej), potem miejscowość (dla Trębaczewa także grupę ulic) i kliknij „Wczytaj harmonogram". Aplikacja wypełni terminy zmieszanych, szkła, plastiku i makulatury, bio oraz popiołu na lata 2026 i 2027. Terminy z tych lat zostaną zastąpione, inne lata zostają bez zmian. Nowy rok wymaga dopisania danych z nowego PDF-a.
+
+## Kreator terminów krok po kroku
+
+W zakładce **Wywóz**, w karcie „Wpisz terminy krok po kroku", wybierasz rok i rodzaje odpadów. Apka pyta o każdy rodzaj i każdy miesiąc po kolei, a Ty dotykasz dni wywozu na małym kalendarzu (tak jak w PDF-ie od gminy). Po każdym rodzaju terminy są zapisywane. Istniejące terminy z danego roku są podpowiadane do poprawy.
+
+## Plastik i makulatura osobno
+
+Plastik i makulatura to dwa osobne rodzaje odpadów, bo w niektórych gminach wywożone są w różne dni. Przy wczytaniu harmonogramu Działoszyna oba dostają te same terminy (tak jest w PDF-ie od gminy). W starszych kopiach zapasowych dawne terminy „plastik i makulatura" trafiają do obu rodzajów.
+
+## Własna gmina
+
+Jeśli Twojej gminy nie ma na liście, wybierz „Mojej gminy nie ma na liście", wpisz nazwę gminy i miejscowość, a potem wpisz daty w kreatorze. Nazwa jest zapamiętywana i pokazywana nad kreatorem.
+
+## Import pliku .ics
+
+W opcji „Mojej gminy nie ma na liście" możesz wgrać plik kalendarza `.ics` od gminy lub firmy odbierającej odpady. Apka zgaduje rodzaj odpadu po nazwie wydarzenia (np. „Szkło", „Papier"), a Ty sprawdzasz przypisanie i potwierdzasz. Nierozpoznane wydarzenia możesz pominąć. Wydarzenia powtarzalne (RRULE) wczytują się tylko jako pierwszy termin.

@@ -23,6 +23,7 @@
   --w-mixed:#5d6675; --on-mixed:#ffffff;
   --w-glass:#2b8a57; --on-glass:#ffffff;
   --w-plastic:#e2a900; --on-plastic:#1b1500;
+  --w-paper:#2f6fd0; --on-paper:#ffffff;
   --w-ash:#4a4340; --on-ash:#ffffff;
   --w-bio:#8b5d3b; --on-bio:#ffffff;
   --cloudimg:url("data:image/svg+xml;utf8,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20200%20100'%3E%3Cdefs%3E%3ClinearGradient%20id='a'%20x1='0'%20y1='0'%20x2='0'%20y2='1'%3E%3Cstop%20offset='0'%20stop-color='%23ffffff'/%3E%3Cstop%20offset='.6'%20stop-color='%23e8effb'/%3E%3Cstop%20offset='1'%20stop-color='%23aebfdc'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg%20fill='url%28%23a%29'%3E%3Ccircle%20cx='55'%20cy='62'%20r='26'/%3E%3Ccircle%20cx='92'%20cy='46'%20r='34'/%3E%3Ccircle%20cx='135'%20cy='56'%20r='28'/%3E%3Ccircle%20cx='162'%20cy='68'%20r='18'/%3E%3Crect%20x='55'%20y='62'%20width='107'%20height='26'%20rx='13'/%3E%3C/g%3E%3C/svg%3E"); --sun:#e8a000; --cld:#8a97ab; --rainc:#2f6fcf; --snowc:#5aa0e0; --bday:#c0407a;
@@ -37,6 +38,7 @@
     --w-mixed:#98a2b3; --on-mixed:#0f1520;
     --w-glass:#4cc489; --on-glass:#0f1520;
     --w-plastic:#f0bd2b; --on-plastic:#1b1500;
+    --w-paper:#7aa8f0; --on-paper:#0f1520;
   --w-ash:#cfc6bd; --on-ash:#1a1512;
     --w-bio:#c99169; --on-bio:#0f1520;
   --cloudimg:url("data:image/svg+xml;utf8,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20200%20100'%3E%3Cdefs%3E%3ClinearGradient%20id='a'%20x1='0'%20y1='0'%20x2='0'%20y2='1'%3E%3Cstop%20offset='0'%20stop-color='%238396bb'/%3E%3Cstop%20offset='.6'%20stop-color='%23566a92'/%3E%3Cstop%20offset='1'%20stop-color='%232e3d60'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg%20fill='url%28%23a%29'%3E%3Ccircle%20cx='55'%20cy='62'%20r='26'/%3E%3Ccircle%20cx='92'%20cy='46'%20r='34'/%3E%3Ccircle%20cx='135'%20cy='56'%20r='28'/%3E%3Ccircle%20cx='162'%20cy='68'%20r='18'/%3E%3Crect%20x='55'%20y='62'%20width='107'%20height='26'%20rx='13'/%3E%3C/g%3E%3C/svg%3E"); --sun:#f5c242; --cld:#a3afc2; --rainc:#6aa8ff; --snowc:#a9c9f2; --bday:#ff86b7;
@@ -50,6 +52,7 @@
   --w-mixed:#98a2b3; --on-mixed:#0f1520;
   --w-glass:#4cc489; --on-glass:#0f1520;
   --w-plastic:#f0bd2b; --on-plastic:#1b1500;
+  --w-paper:#7aa8f0; --on-paper:#0f1520;
   --w-ash:#cfc6bd; --on-ash:#1a1512;
   --w-bio:#c99169; --on-bio:#0f1520;
   --cloudimg:url("data:image/svg+xml;utf8,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20200%20100'%3E%3Cdefs%3E%3ClinearGradient%20id='a'%20x1='0'%20y1='0'%20x2='0'%20y2='1'%3E%3Cstop%20offset='0'%20stop-color='%238396bb'/%3E%3Cstop%20offset='.6'%20stop-color='%23566a92'/%3E%3Cstop%20offset='1'%20stop-color='%232e3d60'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg%20fill='url%28%23a%29'%3E%3Ccircle%20cx='55'%20cy='62'%20r='26'/%3E%3Ccircle%20cx='92'%20cy='46'%20r='34'/%3E%3Ccircle%20cx='135'%20cy='56'%20r='28'/%3E%3Ccircle%20cx='162'%20cy='68'%20r='18'/%3E%3Crect%20x='55'%20y='62'%20width='107'%20height='26'%20rx='13'/%3E%3C/g%3E%3C/svg%3E"); --sun:#f5c242; --cld:#a3afc2; --rainc:#6aa8ff; --snowc:#a9c9f2; --bday:#ff86b7;
@@ -206,6 +209,7 @@ button,input,select{font:inherit;color:inherit}
 .t-mixed{--c:var(--w-mixed);--on:var(--on-mixed)}
 .t-glass{--c:var(--w-glass);--on:var(--on-glass)}
 .t-plastic{--c:var(--w-plastic);--on:var(--on-plastic)}
+.t-paper{--c:var(--w-paper);--on:var(--on-paper)}
 .t-ash{--c:var(--w-ash);--on:var(--on-ash)}
 .t-bio{--c:var(--w-bio);--on:var(--on-bio)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
@@ -269,6 +273,16 @@ button.chip{border:0;cursor:pointer;font-family:inherit}
 .kidbtn.danger{border-color:#c0392b;color:#c0392b}
 .kidbtn.danger.confirm{background:#c0392b;color:#fff}
 .btnrow{display:flex;flex-wrap:wrap;gap:8px}
+.wz .wzgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;max-width:420px;margin:10px 0}
+.wz .wzh{text-align:center;font-size:12px;color:var(--muted,inherit);opacity:.75;font-weight:600}
+.wz .wzd{border:1px solid var(--line);background:transparent;color:var(--fg);border-radius:10px;min-height:44px;font-size:16px;font-weight:600;cursor:pointer;font-variant-numeric:tabular-nums}
+.wz .wzd[aria-pressed="true"]{background:var(--c,var(--accent));color:var(--on,var(--on-accent));border-color:transparent}
+.wz .wzd.sk{visibility:hidden}
+.wz .wzprog{height:6px;border-radius:99px;background:var(--line);overflow:hidden;margin:6px 0}
+.wz .wzprog i{display:block;height:100%;background:var(--accent);width:0;transition:width .25s}
+.wz .wzq{font-size:19px;font-weight:700;margin:6px 0 0}
+.wz .wzsum{margin:6px 0 0;font-size:14px}
+
 .weather a.btn{text-decoration:none;display:inline-block;text-align:center;align-self:flex-start}
 .wform{display:flex;gap:8px;align-items:flex-end}
 .wform .field{flex:1}
@@ -516,6 +530,50 @@ body.anim .wscene .pup{animation:wtlook 10s ease-in-out infinite}
 
   <!-- WYWÓZ -->
   <section class="sec hidden-sec" id="tab-waste" role="tabpanel" aria-labelledby="tb-waste" hidden>
+    <div class="card">
+      <h2 style="font-size:20px">Harmonogram Twojej gminy</h2>
+      <div class="note">Wybierz swoją gminę. Jeśli mamy jej harmonogram, wybierzesz miejscowość, a terminy wypełnią się same. Jeśli nie, wpisz terminy krok po kroku w karcie poniżej.</div>
+      <div class="field"><label for="gmSel">Gmina</label><select id="gmSel"><option value="dzialoszyn">Gmina Działoszyn (2026–2027)</option><option value="inna">Mojej gminy nie ma na liście</option></select></div>
+      <div id="gdBox">
+      <div class="field"><label for="gdSel">Miejscowość</label><select id="gdSel"></select></div>
+      <div id="gdPrev" style="margin-top:8px"></div>
+      <div class="btnrow"><button class="btn" id="gdApply" type="button" disabled>Wczytaj harmonogram</button></div>
+      <div class="note" id="gdNow"></div>
+      </div>
+      <div id="gmOther" hidden>
+        <div class="note">Dla tej gminy nie ma gotowych danych. Wpisz jej nazwę i swoją miejscowość, a potem wpisz daty z PDF-a od gminy w kreatorze poniżej.</div>
+        <div class="field"><label for="gmName">Nazwa gminy</label><input id="gmName" type="text" maxlength="60" autocomplete="off" placeholder="np. Gmina Pajęczno"></div>
+        <div class="field"><label for="gmTown">Miejscowość</label><input id="gmTown" type="text" maxlength="60" autocomplete="off" placeholder="np. Rząsawy"></div>
+        <div class="btnrow"><button class="btn" id="gmGo" type="button">Dalej do wpisywania dat</button></div>
+        <div class="note" style="margin-top:14px"><b>Albo wgraj plik kalendarza (.ics)</b>, jeśli gmina lub firma odbierająca odpady daje go do pobrania. Terminy wczytają się z pliku, a Ty tylko sprawdzisz przypisanie rodzajów.</div>
+        <div class="field"><label for="icsFile">Plik .ics</label><input id="icsFile" type="file" accept=".ics,text/calendar"></div>
+        <div id="icsPrev"></div>
+      </div>
+      <div class="note">W gminach, gdzie plastik i makulatura jadą w różne dni, wpisz je osobno. W gminie Działoszyn pojemniki wystawia się w dniu wywozu do 7:00 albo dzień wcześniej.</div>
+    </div>
+    <div class="card wz" id="wzCard">
+      <h2 style="font-size:20px">Wpisz terminy krok po kroku</h2>
+      <div class="note">Apka pyta o każdy rodzaj odpadu i każdy miesiąc, a Ty dotykasz dni wywozu z PDF-a od gminy.</div>
+      <div class="note" id="wzFor"></div>
+      <div id="wzStart">
+        <div class="field"><label for="wzYear">Rok</label><select id="wzYear"></select></div>
+        <div class="field"><label>Które rodzaje wpisać</label><div id="wzTypes" class="btnrow"></div></div>
+        <div class="btnrow"><button class="btn" id="wzGo" type="button">Zaczynamy</button></div>
+      </div>
+      <div id="wzRun" hidden>
+        <div class="wzprog"><i id="wzBar"></i></div>
+        <div class="note" id="wzStep"></div>
+        <div class="wzq" id="wzQ"></div>
+        <div class="wzgrid" id="wzGrid"></div>
+        <div class="wzsum" id="wzSum"></div>
+        <div class="btnrow" style="margin-top:8px">
+          <button class="btn ghost" id="wzBack" type="button">Wstecz</button>
+          <button class="btn" id="wzNext" type="button">Dalej</button>
+          <button class="btn ghost" id="wzSkip" type="button">Pomiń ten rodzaj</button>
+          <button class="btn ghost" id="wzStop" type="button">Przerwij</button>
+        </div>
+      </div>
+    </div>
     <div class="card">
       <h2 style="font-size:20px">Dodaj konkretną datę</h2>
       <div class="note">Wybierz dzień i zaznacz, jakie odpady są wtedy odbierane. Możesz zaznaczyć kilka naraz.</div>
@@ -879,7 +937,7 @@ var MONTHS=["stycznia","lutego","marca","kwietnia","maja","czerwca","lipca","sie
 var MONTHS_NOM=["Styczeń","Luty","Marzec","Kwiecień","Maj","Czerwiec","Lipiec","Sierpień","Wrzesień","Październik","Listopad","Grudzień"];
 var DOW=["niedziela","poniedziałek","wtorek","środa","czwartek","piątek","sobota"];
 var DOW_SHORT=["nd.","pn.","wt.","śr.","czw.","pt.","sob."];
-var TYPES=[{id:"mixed",name:"Zmieszane"},{id:"glass",name:"Szkło"},{id:"plastic",name:"Plastik i makulatura"},{id:"bio",name:"Bio"},{id:"ash",name:"Popiół"}];
+var TYPES=[{id:"mixed",name:"Zmieszane"},{id:"glass",name:"Szkło"},{id:"plastic",name:"Plastik"},{id:"paper",name:"Makulatura"},{id:"bio",name:"Bio"},{id:"ash",name:"Popiół"}];
 var FIXED_HOL={"01-01":"Nowy Rok","01-06":"Trzech Króli","05-01":"Święto Pracy","05-03":"Święto Konstytucji 3 Maja","08-15":"Wniebowzięcie NMP","11-01":"Wszystkich Świętych","11-11":"Święto Niepodległości","12-24":"Wigilia","12-25":"Boże Narodzenie","12-26":"Drugi dzień świąt"};
 
 function $(id){return document.getElementById(id)}
@@ -911,7 +969,7 @@ function holidays(y){
 function holidayOn(d){return holidays(d.getFullYear())[iso(d)]||""}
 
 /* ---------- state ---------- */
-var S={city:"",wloc:null,geo:null,astro:null,bdays:[],kids:[],people:[],events:[],cds:[],night:{mode:"off",from:22,to:6},saver:0,dues:[],anim:true,bg:"auto",tod:"auto",remind:18,dates:{mixed:[],glass:[],plastic:[],bio:[],ash:[]}};
+var S={city:"",wloc:null,geo:null,astro:null,bdays:[],kids:[],people:[],events:[],cds:[],night:{mode:"off",from:22,to:6},saver:0,dues:[],anim:true,gloc:"",bg:"auto",tod:"auto",remind:18,dates:{mixed:[],glass:[],plastic:[],paper:[],bio:[],ash:[]}};
 var LS_KEY="domowy-kalendarz-v1";
 var docRef=null,dl=null;
 var view={tab:"today",y:0,m:0,sel:"",kid:"",week:""};
@@ -945,6 +1003,7 @@ function apply(o){
   }
   if([0,2,5,10,30].indexOf(o.saver)>=0)S.saver=o.saver;
   if(typeof o.anim==="boolean")S.anim=o.anim;
+  if(typeof o.gloc==="string")S.gloc=o.gloc.slice(0,120);
   if(typeof o.tod==="string"&&/^[a-z]{3,8}$/.test(o.tod))S.tod=o.tod;
   if(typeof o.bg==="string"&&(o.bg==="auto"||/^[a-z]{3,12}$/.test(o.bg)))S.bg=o.bg;
   if(o.wloc&&typeof o.wloc==="object"&&typeof o.wloc.key==="string"&&/^[0-9A-Za-z_.,-]{1,40}$/.test(o.wloc.key)&&typeof o.wloc.name==="string")S.wloc={key:o.wloc.key,name:o.wloc.name.slice(0,80)};
@@ -952,11 +1011,12 @@ function apply(o){
   if(o.dates&&typeof o.dates==="object"){
     TYPES.forEach(function(t){
       var a=o.dates[t.id];
+      if(t.id==="paper"&&!Array.isArray(a)&&Array.isArray(o.dates.plastic))a=o.dates.plastic;
       if(Array.isArray(a))S.dates[t.id]=a.filter(function(x){return typeof x==="string"&&ISO_RE.test(x)}).sort();
     });
   }
 }
-function payload(){return {city:S.city,wloc:S.wloc,bg:S.bg,tod:S.tod,geo:S.geo,astro:S.astro,bdays:S.bdays,kids:S.kids,people:S.people,events:S.events,cds:S.cds,dues:S.dues,anim:S.anim,night:S.night,saver:S.saver,remind:S.remind,dates:S.dates}}
+function payload(){return {city:S.city,wloc:S.wloc,bg:S.bg,tod:S.tod,geo:S.geo,astro:S.astro,bdays:S.bdays,kids:S.kids,people:S.people,events:S.events,cds:S.cds,dues:S.dues,anim:S.anim,gloc:S.gloc,night:S.night,saver:S.saver,remind:S.remind,dates:S.dates}}
 function loadLocal(){try{var r=localStorage.getItem(LS_KEY);if(r)apply(JSON.parse(r))}catch(e){}}
 var busy=false,dirty=false;
 function save(){
@@ -1019,6 +1079,204 @@ function wasteScene(types,label){
   var bub=wel("div","wbub",label);sc.appendChild(bub);
   if(!types.length){for(var z=0;z<3;z++){var zz=wel("span","zzs","z");zz.style.animationDelay=(z*1.2)+"s";zz.style.fontSize=(12+z*3)+"px";sc.appendChild(zz)}}
   return sc;
+}
+/* ---------- import pliku .ics ---------- */
+var ICS={ev:{}};
+function icsGuess(n){
+  var t=n.toLowerCase();
+  if(/popi|żużel|zuzel/.test(t))return "ash";
+  if(/szk[lł]/.test(t))return "glass";
+  if(/makulat|papier|karton/.test(t))return "paper";
+  if(/plast|tworzyw|metal|opakowa|żółt|zolt/.test(t))return "plastic";
+  if(/bio|kuchenn|zielon|organ/.test(t))return "bio";
+  if(/zmiesz|niesegreg|resztk|pozosta/.test(t))return "mixed";
+  return "";
+}
+function icsParse(txt){
+  var lines=txt.replace(/\r\n?/g,"\n").replace(/\n[ \t]/g,"").split("\n"),ev=null,out=[],rr=0;
+  lines.forEach(function(l){
+    if(l==="BEGIN:VEVENT"){ev={s:"",d:""};return}
+    if(l==="END:VEVENT"){if(ev&&ev.d)out.push(ev);ev=null;return}
+    if(!ev)return;
+    if(l.indexOf("SUMMARY")===0){ev.s=l.slice(l.indexOf(":")+1).replace(/\\,/g,",").replace(/\\n/g," ").trim().slice(0,80)}
+    else if(l.indexOf("DTSTART")===0){var v=l.slice(l.indexOf(":")+1).trim(),m=/^(\d{4})(\d{2})(\d{2})/.exec(v);if(m){var k=m[1]+"-"+m[2]+"-"+m[3];if(ISO_RE.test(k))ev.d=k}}
+    else if(l.indexOf("RRULE")===0)rr++;
+  });
+  return {ev:out,rr:rr};
+}
+function icsRender(res){
+  var box=$("icsPrev");box.textContent="";
+  var names={};res.ev.forEach(function(e){var n=e.s||"(bez nazwy)";(names[n]=names[n]||[]).push(e.d)});
+  var keys=Object.keys(names).sort();
+  if(!keys.length){box.appendChild(wel("div","note","Nie znalazłem w pliku żadnych terminów."));return}
+  ICS.names=names;ICS.sel={};
+  box.appendChild(wel("div","note","Znaleziono "+res.ev.length+" terminów. Sprawdź, jaki to rodzaj odpadu."));
+  if(res.rr)box.appendChild(wel("div","note","W pliku są wydarzenia powtarzalne ("+res.rr+"). Wczytam tylko ich pierwszy termin, resztę dopisz kreatorem."));
+  keys.forEach(function(n,i){
+    var row=wel("div","field"),lb=wel("label",null,n+" ("+names[n].length+")");lb.setAttribute("for","icsT"+i);
+    var sel=document.createElement("select");sel.id="icsT"+i;
+    var o0=document.createElement("option");o0.value="";o0.textContent="Pomiń";sel.appendChild(o0);
+    TYPES.forEach(function(t){var o=document.createElement("option");o.value=t.id;o.textContent=t.name;sel.appendChild(o)});
+    sel.value=icsGuess(n);ICS.sel[n]=sel;row.appendChild(lb);row.appendChild(sel);box.appendChild(row);
+  });
+  var b=wel("button","btn","Wczytaj terminy z pliku");b.type="button";b.id="icsApply";b.addEventListener("click",icsApply);
+  var r=wel("div","btnrow");r.appendChild(b);box.appendChild(r);
+}
+function icsApply(){
+  var by={},c=0;
+  Object.keys(ICS.names).forEach(function(n){var t=ICS.sel[n].value;if(!t)return;(by[t]=by[t]||[]).push.apply(by[t],ICS.names[n])});
+  Object.keys(by).forEach(function(t){
+    var yrs={};by[t].forEach(function(d){yrs[d.slice(0,4)]=1});
+    var keep=S.dates[t].filter(function(x){return !yrs[x.slice(0,4)]});
+    var set={};keep.concat(by[t]).forEach(function(x){set[x]=1});
+    S.dates[t]=Object.keys(set).sort();c+=by[t].length;
+  });
+  if(!c){say("Nic nie wybrano do wczytania.");return}
+  var g=$("gmName").value.trim().slice(0,60),tw=$("gmTown").value.trim().slice(0,60);
+  if(g){S.gloc=(g+(tw?", "+tw:"")).slice(0,120);wzFor()}
+  save();renderSummary();renderToday();renderCal();
+  $("icsPrev").textContent="";$("icsFile").value="";
+  say("Wczytano "+c+" terminów z pliku.");
+}
+function initIcs(){
+  $("icsFile").addEventListener("change",function(){
+    var f=this.files&&this.files[0];if(!f)return;
+    if(f.size>2000000){say("Plik jest za duży.");return}
+    var r=new FileReader();
+    r.onload=function(){icsRender(icsParse(String(r.result)))};
+    r.onerror=function(){say("Nie udało się odczytać pliku.")};
+    r.readAsText(f);
+  });
+}
+/* ---------- kreator terminów: rodzaj po rodzaju, miesiąc po miesiącu ---------- */
+var WZ={y:0,types:[],ti:0,mi:0,sel:{},on:false};
+function wzKey(t,m){return WZ.y+"-"+pad(m+1)}
+function wzLoadMonth(){
+  var t=WZ.types[WZ.ti],m=WZ.mi,k=WZ.y+"-"+pad(m+1)+"-";
+  if(!WZ.sel[t])WZ.sel[t]={};
+  if(!WZ.sel[t][m]){WZ.sel[t][m]=S.dates[t].filter(function(x){return x.indexOf(k)===0}).map(function(x){return +x.slice(8)})}
+}
+function wzRender(){
+  var t=WZ.types[WZ.ti],m=WZ.mi,ty=TYPES.filter(function(x){return x.id===t})[0];
+  wzLoadMonth();
+  var total=WZ.types.length*12,done=WZ.ti*12+m;
+  $("wzBar").style.width=Math.round(done/total*100)+"%";
+  $("wzStep").textContent="Rodzaj "+(WZ.ti+1)+" z "+WZ.types.length+", miesiąc "+(m+1)+" z 12";
+  $("wzQ").textContent=ty.name+": "+MONTHS_NOM[m]+" "+WZ.y+". Które dni wywozu?";
+  var g=$("wzGrid");g.textContent="";g.className="wzgrid t-"+t;
+  ["Pn","Wt","Śr","Cz","Pt","So","Nd"].forEach(function(d){g.appendChild(wel("div","wzh",d))});
+  var first=(new Date(WZ.y,m,1).getDay()+6)%7,n=new Date(WZ.y,m+1,0).getDate();
+  for(var i=0;i<first;i++){var e=wel("button","wzd sk","");e.disabled=true;e.tabIndex=-1;g.appendChild(e)}
+  for(var d=1;d<=n;d++){(function(d){
+    var b=wel("button","wzd",String(d));b.type="button";
+    b.className="wzd t-"+t;
+    b.setAttribute("aria-pressed",WZ.sel[t][m].indexOf(d)>=0?"true":"false");
+    b.addEventListener("click",function(){
+      var a=WZ.sel[t][m],ix=a.indexOf(d);if(ix>=0)a.splice(ix,1);else a.push(d);
+      a.sort(function(x,y){return x-y});wzRender();
+    });
+    g.appendChild(b)})(d)}
+  var a=WZ.sel[t][m];
+  $("wzSum").textContent=a.length?("Zaznaczone: "+a.join(", ")):"Brak wywozu w tym miesiącu (zostaw puste i kliknij Dalej).";
+  $("wzBack").disabled=(WZ.ti===0&&m===0);
+  $("wzNext").textContent=(m===11&&WZ.ti===WZ.types.length-1)?"Zapisz i zakończ":(m===11?"Zapisz rodzaj i dalej":"Dalej");
+}
+function wzCommit(ti){
+  var t=WZ.types[ti],k=String(WZ.y)+"-",arr=S.dates[t].filter(function(x){return x.indexOf(k)!==0}),c=0;
+  for(var m=0;m<12;m++){var a=WZ.sel[t]&&WZ.sel[t][m];if(!a)continue;
+    a.forEach(function(d){arr.push(WZ.y+"-"+pad(m+1)+"-"+pad(d));c++})}
+  S.dates[t]=arr.sort();save();renderSummary();renderToday();renderCal();return c;
+}
+function wzFinish(msg){WZ.on=false;$("wzRun").hidden=true;$("wzStart").hidden=false;say(msg)}
+function wzNext(){
+  if(WZ.mi<11){WZ.mi++;wzRender();return}
+  wzCommit(WZ.ti);
+  if(WZ.ti<WZ.types.length-1){WZ.ti++;WZ.mi=0;wzRender();return}
+  wzFinish("Zapisano terminy na rok "+WZ.y+".");
+}
+function wzFor(){var e=$("wzFor");if(e)e.textContent=S.gloc?("Wpisujesz terminy dla: "+S.gloc):"";if($("gdNow")&&S.gloc&&$("gmSel").value==="inna")$("gdNow").textContent=""}
+function initWz(){wzFor();
+  var ys=$("wzYear"),y0=today().getFullYear();
+  [y0,y0+1].forEach(function(y){var o=document.createElement("option");o.value=String(y);o.textContent=String(y);ys.appendChild(o)});
+  var box=$("wzTypes");
+  TYPES.forEach(function(t){
+    var b=wel("button","kidbtn t-"+t.id,t.name);b.type="button";b.dataset.t=t.id;b.setAttribute("aria-pressed","true");
+    b.addEventListener("click",function(){b.setAttribute("aria-pressed",b.getAttribute("aria-pressed")==="true"?"false":"true")});
+    box.appendChild(b);
+  });
+  $("wzGo").addEventListener("click",function(){
+    var ts=[].slice.call(box.querySelectorAll("button")).filter(function(b){return b.getAttribute("aria-pressed")==="true"}).map(function(b){return b.dataset.t});
+    if(!ts.length){say("Zaznacz przynajmniej jeden rodzaj odpadu.");return}
+    WZ={y:+ys.value,types:ts,ti:0,mi:0,sel:{},on:true};
+    $("wzStart").hidden=true;$("wzRun").hidden=false;wzRender();
+  });
+  $("wzNext").addEventListener("click",wzNext);
+  $("wzBack").addEventListener("click",function(){
+    if(WZ.mi>0){WZ.mi--}else if(WZ.ti>0){WZ.ti--;WZ.mi=11}
+    wzRender();
+  });
+  $("wzSkip").addEventListener("click",function(){
+    if(WZ.ti<WZ.types.length-1){WZ.ti++;WZ.mi=0;wzRender()}else wzFinish("Zakończono. Pominięte rodzaje zostały bez zmian.");
+  });
+  $("wzStop").addEventListener("click",function(){wzFinish("Przerwano. Zapisane wcześniej rodzaje zostały.")});
+}
+/* ---------- harmonogram gminy Działoszyn (PDF 2026 i 2027) ---------- */
+var GD_DATA={"2026":{"s":{"1W":{"mixed":"0121,0216,0316,0408,0422,0505,0520,0603,0617,0701,0715,0729,0812,0826,0909,0923,1007,1021,1112,1209","ash":"0115,0212,0312,0416,0518,1015,1116,1217","bio":"0112,0209,0309,0402,0414,0428,0512,0526,0609,0623,0707,0721,0804,0818,0901,0915,0929,1013,1027,1123,1221","glass":"0127,0324,0514,0716,0917,1123"},"3W":{"mixed":"0120,0213,0313,0403,0417,0430,0515,0529,0612,0626,0710,0724,0807,0821,0904,0918,1002,1016,1030,1120,1218","ash":"0119,0217,0317,0420,0520,1019,1117,1215","bio":"0126,0223,0323,0408,0421,0505,0519,0602,0616,0630,0714,0728,0811,0825,0908,0922,1006,1020,1109,1207","glass":"0129,0326,0528,0723,0924,1130"},"3WS":{"mixed":"0120,0213,0313,0403,0417,0430,0515,0529,0612,0626,0710,0724,0807,0821,0904,0918,1002,1016,1030,1120,1218","ash":"0119,0217,0317,0420,0520,1019,1117,1215","bio":"0119,0216,0316,0407,0420,0504,0518,0601,0615,0629,0713,0727,0810,0824,0907,0921,1005,1019,1102,1201","glass":"0129,0326,0528,0723,0924,1130"},"5Wz2M":{"mixed":"0123,0220,0320,0410,0424,0508,0522,0605,0619,0703,0717,0731,0814,0828,0911,0925,1009,1023,1113,1211","ash":"0121,0223,0323,0427,0527,1026,1125,1230","bio":"0119,0216,0316,0407,0420,0504,0518,0601,0615,0629,0713,0727,0810,0824,0907,0921,1005,1019,1102,1201","glass":"0225,0430,0622,0824,1022,1229"}},"p":[[8,4,4,3,6,3,2,5,3,1,3,2],[8,4,4,9,7,8,6,6,3,5,4,3],[14,10,10,15,13,11,13,12,10,8,5,10],[12,5,5,9,7,10,8,6,7,7,4,7]]},"2027":{"s":{"1W":{"mixed":"0120,0215,0315,0407,0421,0505,0520,0603,0616,0701,0714,0728,0811,0825,0908,0922,1006,1020,1103,1209","ash":"0114,0211,0311,0415,0519,1018,1116,1216","bio":"0111,0208,0308,0405,0413,0427,0512,0526,0608,0622,0707,0720,0803,0817,0901,0915,0929,1014,1027,1122,1221","glass":"0126,0323,0517,0715,0916,1118"},"3W":{"mixed":"0119,0212,0312,0416,0429,0514,0528,0611,0625,0709,0723,0806,0820,0902,0916,0930,1014,1028,1112,1217","ash":"0118,0216,0316,0419,0520,1018,1117,1214","bio":"0125,0222,0322,0407,0420,0505,0519,0602,0615,0630,0713,0727,0810,0824,0909,0923,1007,1021,1109,1207","glass":"0128,0325,0531,0722,0921,1129"},"3WS":{"mixed":"0119,0212,0312,0416,0429,0514,0528,0611,0625,0709,0723,0806,0820,0902,0916,0930,1014,1028,1112,1217","ash":"0118,0216,0316,0419,0520,1018,1117,1214","bio":"0118,0215,0315,0406,0419,0504,0518,0601,0614,0628,0712,0726,0809,0823,0908,0922,1006,1020,1103,1201","glass":"0128,0325,0531,0722,0921,1129"},"5Wz2M":{"mixed":"0122,0219,0319,0409,0423,0507,0521,0604,0618,0702,0716,0730,0813,0827,0910,0924,1008,1022,1109,1210","ash":"0125,0222,0322,0422,0525,1025,1124,1229","bio":"0118,0215,0315,0406,0419,0504,0518,0601,0614,0628,0712,0726,0809,0823,0908,0922,1006,1020,1103,1201","glass":"0224,0429,0621,0823,1021,1229"}},"p":[[7,3,3,7,6,3,5,4,6,4,3,2],[7,3,3,8,10,7,5,5,6,5,4,6],[13,9,9,14,13,10,12,11,13,11,8,8],[11,4,4,8,10,9,8,5,7,7,4,6]]}};
+var GD_LOC=[["Grądy","1W",0],["Trębaczew (ulice: Batorego, Cmentarna, Dojazdowa, Emilii Plater, Kolejowa, Lipowa, Łąkowa, Obwodowa, Przemysłowa, Reja, Słoneczna)","1W",0],["Trębaczew (pozostałe ulice)","1W",1],["Wydrzynów","1W",1],["Niżankowice","3W",2],["Szczyty","3W",2],["Szczyty Błaszkowizna","3W",2],["Szczyty Las","3W",2],["Wójtostwo","3W",2],["Sadowiec Niwa","3WS",2],["Sadowiec Pieńki","3WS",2],["Sadowiec Wieś","3WS",2],["Sadowiec Wrzosy","3WS",2],["Bobrowniki","5Wz2M",3],["Bugaj","5Wz2M",3],["Kapituła","5Wz2M",3],["Lisowice","5Wz2M",3],["Sęsów","5Wz2M",3]];
+function gdBuild(ix){
+  var L=GD_LOC[ix],out={mixed:[],glass:[],plastic:[],paper:[],bio:[],ash:[]};
+  Object.keys(GD_DATA).forEach(function(y){
+    var D=GD_DATA[y],sec=D.s[L[1]];
+    ["mixed","glass","bio","ash"].forEach(function(t){
+      (sec[t]?sec[t].split(","):[]).forEach(function(md){out[t].push(y+"-"+md.slice(0,2)+"-"+md.slice(2))});
+    });
+    D.p[L[2]].forEach(function(d,m){var k=y+"-"+pad(m+1)+"-"+pad(d);out.plastic.push(k);out.paper.push(k)});
+  });
+  Object.keys(out).forEach(function(t){out[t].sort()});
+  return out;
+}
+function gdYears(){return Object.keys(GD_DATA)}
+function gdPreview(){
+  var sel=$("gdSel"),box=$("gdPrev");box.textContent="";
+  var ok=sel.value!=="";$("gdApply").disabled=!ok;
+  if(!ok)return;
+  var out=gdBuild(+sel.value),ti=iso(today());
+  TYPES.forEach(function(t){
+    var all=out[t.id],up=all.filter(function(x){return x>=ti});
+    var row=wel("div","prline",t.name+": "+all.length+" terminów"+(up.length?", najbliższy "+(function(d){return d.getDate()+" "+MONTHS[d.getMonth()]})(parse(up[0])):""));
+    box.appendChild(row);
+  });
+}
+function gdApply(){
+  var sel=$("gdSel");if(sel.value==="")return;
+  var ix=+sel.value,out=gdBuild(ix),yrs=gdYears();
+  TYPES.forEach(function(t){
+    var keep=S.dates[t.id].filter(function(x){return yrs.indexOf(x.slice(0,4))<0});
+    S.dates[t.id]=keep.concat(out[t.id]).sort();
+  });
+  S.gloc=GD_LOC[ix][0].slice(0,120);
+  save();renderSummary();renderToday();renderCal();$("gdNow").textContent="Wczytano: "+S.gloc;wzFor();
+  say("Wczytano harmonogram dla: "+GD_LOC[ix][0].split(" (")[0]+" ("+yrs.join(", ")+").");
+}
+function initGd(){
+  var sel=$("gdSel"),o0=document.createElement("option");o0.value="";o0.textContent="Wybierz miejscowość";sel.appendChild(o0);
+  GD_LOC.map(function(l,i){return {n:l[0],i:i}}).sort(function(a,b){return a.n.localeCompare(b.n,"pl")}).forEach(function(x){
+    var o=document.createElement("option");o.value=String(x.i);o.textContent=x.n.length>60?x.n.slice(0,57)+"...":x.n;sel.appendChild(o);
+  });
+  sel.addEventListener("change",gdPreview);
+  $("gdApply").addEventListener("click",gdApply);
+  $("gmSel").addEventListener("change",function(){var o=$("gmSel").value==="inna";$("gdBox").hidden=o;$("gmOther").hidden=!o;if(o)$("gmName").focus()});
+  $("gmGo").addEventListener("click",function(){
+    var g=$("gmName").value.trim().slice(0,60),t=$("gmTown").value.trim().slice(0,60);
+    if(!g){say("Wpisz nazwę gminy.");$("gmName").focus();return}
+    S.gloc=(g+(t?", "+t:"")).slice(0,120);save();wzFor();
+    say("Zapisano: "+S.gloc+". Wpisz teraz daty.");
+    $("wzCard").scrollIntoView({behavior:"smooth",block:"start"});
+  });
+  var known=GD_LOC.some(function(l){return l[0].slice(0,120)===S.gloc});
+  if(S.gloc&&!known){$("gmSel").value="inna";$("gdBox").hidden=true;$("gmOther").hidden=false;var pp=S.gloc.split(", ");$("gmName").value=pp[0];$("gmTown").value=pp.slice(1).join(", ")}
+  else $("gdNow").textContent=S.gloc?("Wczytano: "+S.gloc):"";
+  gdPreview();
 }
 function renderToday(){
   var t=today(),tm=addDays(t,1);
@@ -2712,7 +2970,7 @@ function init(){
   $("abSetB").addEventListener("click",function(){setWeek("B")});
   $("abvA").addEventListener("click",function(){view.week="A";renderPlan()});
   $("abvB").addEventListener("click",function(){view.week="B";renderPlan()});
-  initNight();
+  initNight();initGd();initWz();initIcs();
   enterSec("today");placePill();setTimeout(placePill,300);setTimeout(maybeConfetti,700);
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(placePill);
   $("gaGo").addEventListener("click",ttGenerate);
