@@ -73,3 +73,12 @@ Jeśli Twojej gminy nie ma na liście, wybierz „Mojej gminy nie ma na liście"
 ## Import pliku .ics
 
 W opcji „Mojej gminy nie ma na liście" możesz wgrać plik kalendarza `.ics` od gminy lub firmy odbierającej odpady. Apka zgaduje rodzaj odpadu po nazwie wydarzenia (np. „Szkło", „Papier"), a Ty sprawdzasz przypisanie i potwierdzasz. Nierozpoznane wydarzenia możesz pominąć. Wydarzenia powtarzalne (RRULE) wczytują się tylko jako pierwszy termin.
+
+## Automatyczne aktualizacje
+
+Od tej wersji apka sama sprawdza, czy na GitHubie leży nowszy `index.html`: 5 sekund po uruchomieniu, po powrocie do apki i co 30 minut. Gdy znajdzie nowszą wersję:
+
+- jeśli nikt jej nie dotyka od 3 minut albo włączony jest tryb nocny, odświeża się sama,
+- w przeciwnym razie na dole ekranu pojawia się pasek „Dostępna nowa wersja" z przyciskiem „Odśwież".
+
+Dane (terminy, urodziny, plan, zdjęcia) zostają na urządzeniu i nie giną przy aktualizacji. Wystarczy wgrać nowy `index.html` do repozytorium, a GitHub Pages publikuje go zwykle po minucie lub dwóch. Urządzenia, które mają starszą wersję bez tej funkcji, trzeba odświeżyć ręcznie jeden raz.
